@@ -10,7 +10,7 @@ Use the sample packets only. The payer response is simulated, no live payer subm
 
 ## How it works
 
-Clinics burn 13 hours per physician per week (~40 prior authorizations) faxing chart notes where raw patient identifiers risk leaking into AI prompts, blurry or missing lab scans trigger 10-day payer pends, and unverified OCR quotes get treated like verified chart history. Under the [CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F)](https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f), payers and providers are converging on HL7 FHIR Prior Authorization APIs across Da Vinci CRD, DTR, and PAS before the January 2027 mandate, while real clinical intake still mixes raw faxes, HL7 v2 feeds, and plan-specific rulebooks.
+Prior authorization often requires clinics to assemble chart notes, verify supporting evidence and respond to payer requests. Fax quality and missing pages can make this review harder. The [CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F)](https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f) provides context for the transition toward electronic prior authorization. This demo explores that transition using fictional fax packets and simulated HL7 FHIR workflows, including Da Vinci CRD, DTR and PAS.
 
 **Prior Auth Desk** consolidates four deterministic safety and interoperability gates into one executive walkthrough and 8-prescription clinical workbench:
 
