@@ -62,7 +62,7 @@ export const PLAN_PROFILES = Object.freeze({
 });
 
 export function getPlanProfile(planId = 'meridian-strict') {
-  return PLAN_PROFILES[planId] || PLAN_PROFILES['meridian-strict'];
+  return Object.hasOwn(PLAN_PROFILES, planId) ? PLAN_PROFILES[planId] : PLAN_PROFILES['meridian-strict'];
 }
 
 export function listPlanProfiles() {
