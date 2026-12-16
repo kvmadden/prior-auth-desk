@@ -66,6 +66,7 @@ export {
 } from '../dtrQuestionnaireGate.mjs';
 
 import { redactClinicalNote } from './redaction.js';
+import { getPlanProfile } from './plans.js';
 import { mapChartEvidence } from './evidence-map.js';
 import { getCaseFaxFixture } from './case-fax-notes.js';
 import { translateHl7v2ToFhirBundle } from './hl7v2-translator.js';
@@ -146,7 +147,10 @@ export function evaluateCase(caseItem, options = {}) {
     criteriaProfileId: faxFixture.criteriaProfileId,
     ocrConfidence: effectiveOcr,
     missingPages: packetSignals.missingPages,
-    undatedTrial: Boolean(faxFixture.undatedTrial) && planId !== 'pelican-flex'
+    undatedTrial: Boolean(faxFixture.undatedTrial),
+    acceptedDurationWeeks: getPlanProfile(planId).trialEvidenceMode === 'duration_sufficient'
+      ? metadata.structuredNotes?.priorTherapies?.[0]?.durationWeeks
+      : null
   });
 
   // Gate 3 & Gate 4: FHIR R4 Validation, Provenance Steward Gate, and CMS-0057-F 278 Round-Trip
@@ -155,19 +159,20 @@ export function evaluateCase(caseItem, options = {}) {
     protocolId: caseItem.protocolId,
     referenceDate: caseItem.referenceDate,
     clinicianConfirmed: Boolean(options.clinicianConfirmed),
+    evidenceMap,
     metadata
   });
+
+  const review = { caseItem, intakeBundle, metadata, redaction, evidenceMap, validation };
+  if (evidenceMap.blocked || validation.overallStatus === 'hold_chart_evidence') {
+    return { ...review, pasBundle: null, closedLoopTask: null, roundTrip: null };
+  }
 
   const pas = buildDaVinciPasBundle(intakeBundle, validation);
   const roundTrip = buildCms0057RoundTrip(intakeBundle, validation, pas);
 
   return {
-    caseItem,
-    intakeBundle,
-    metadata,
-    redaction,
-    evidenceMap,
-    validation,
+    ...review,
     pasBundle: pas.pasBundle,
     closedLoopTask: pas.closedLoopTask,
     roundTrip

@@ -101,6 +101,11 @@ function printSingleEvaluation(label, result, opts) {
 
   const v = result.validation;
   const rt = result.roundTrip;
+  if (!rt) {
+    process.stdout.write(`\n${statusGlyph(v.overallStatus)} ${label}\n`);
+    process.stdout.write(`  ${v.overallStatus} · No simulated claim. ${v.oneNextMove.headline}.\n`);
+    return;
+  }
   const pr = rt.payerResponse;
   const authSummary =
     pr.disposition === 'complete'
@@ -225,9 +230,9 @@ if (args.all || !args.caseId) {
           readyForPas: r.validation.readyForPas,
           provenanceVerified: r.validation.counts.provenanceVerified,
           provenanceTotal: r.validation.counts.provenanceTotal,
-          roundTripDisposition: r.roundTrip.payerResponse.disposition,
-          x12ActionCode: r.roundTrip.payerResponse.x12.hcr01Code,
-          authNumber: r.roundTrip.payerResponse.authNumber,
+          roundTripDisposition: r.roundTrip?.payerResponse.disposition ?? null,
+          x12ActionCode: r.roundTrip?.payerResponse.x12.hcr01Code ?? null,
+          authNumber: r.roundTrip?.payerResponse.authNumber ?? null,
           oneNextMove: r.validation.oneNextMove.headline
         })),
         null,

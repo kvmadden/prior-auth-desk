@@ -54,7 +54,20 @@ describe('Prior Auth Desk Gate 1 (Patient Identifier Screen) and Gate 2 (Prior A
   });
 
   it('strips synthetic Patient Name, DOB, MRN, Phone, Member ID, and Address while preserving clinical meds and labs', () => {
-    const simoneFixture = CASE_FAX_FIXTURES['simone-beaulieu-provenance-gate'];
+    // Standalone stress case for the screen. Keep all original drug and lab preservation checks.
+    const simoneFixture = {
+      peopleMap: CASE_FAX_FIXTURES['simone-beaulieu-provenance-gate'].peopleMap,
+      rawClinicFax: [
+        'FAX PRIOR AUTH COVER · Patient: Simone Alvarez · DOB: 07/19/1985 · MRN: MRN-94510',
+        'Member ID: SUB-4491027 · Callback Phone: (941) 555-0184 · Address: 814 Harbor Point Rd, Sarasota, FL 34236',
+        'Ordering Prescriber: Dr. Claire Moreau, MD · Sarasota Immunology Clinic',
+        'Requested Order: Dupixent 300 mg biweekly pen and concurrent Semaglutide cardiometabolic consult',
+        'Diagnosis: Severe atopic dermatitis with concurrent type 2 diabetes, ICD-10-CM L20.89.',
+        'Prior Therapy: Completed 8-week Tacrolimus 0.1% trial plus Metformin 1000mg BID for 120 days (2026-06-10 to 2026-10-08).',
+        'Labs & Severity: EASI 22.4, PASI 16.4, HbA1c 8.6%, eGFR 54 mL/min, LDL-C 148 mg/dL.',
+        'Contraindication Screen: TB IGRA Negative (2026-11-18) and HBsAg Non-reactive (2026-11-18) with clear safety screen.'
+      ].join('\n')
+    };
     const res = redactClinicalNote(simoneFixture.rawClinicFax, {
       profile: 'identifiers',
       peopleMap: simoneFixture.peopleMap
