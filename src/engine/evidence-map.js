@@ -246,8 +246,12 @@ export function mapChartEvidence(gateResult, options = {}) {
 
     const quoteHasBlurryMarker =
       matchedText !== null && /blurry|illegible|unreadable|<\s*80%\s*ocr|74%\s*ocr/i.test(matchedText);
+    // An undated trial can only count when the plan accepts duration and both records agree.
+    const statedWeeks = matchedText?.match(/\b(\d+)\s*(?:-|\s)weeks?\b/i)?.[1];
+    const durationMatches = Number(statedWeeks) > 0 && Number(statedWeeks) === options.acceptedDurationWeeks;
+    const missingDates = (hasUndatedTrial || /undated/i.test(matchedText)) && !durationMatches;
     const quoteHasConflictMarker =
-      matchedText !== null && /conflict|undated|approx|unclear\s+duration|expired/i.test(matchedText);
+      matchedText !== null && /conflict|approx|unclear\s+duration|expired/i.test(matchedText);
 
     // Case 1: Blurry OCR (<80%) or missing fax page on safety/lab item -> Amber HOLD, never hallucinate
     if (
@@ -275,7 +279,7 @@ export function mapChartEvidence(gateResult, options = {}) {
     }
 
     // Case 2: Conflicting dates or undated trial duration -> Amber HOLD for pharmacist desk
-    if (rule.checkConflictingOrUndated && (hasConflictingDates || hasUndatedTrial || quoteHasConflictMarker)) {
+    if (rule.checkConflictingOrUndated && (hasConflictingDates || missingDates || quoteHasConflictMarker)) {
 
       return {
         id: rule.id,

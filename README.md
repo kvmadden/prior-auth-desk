@@ -4,7 +4,9 @@
 
 ## Try the fictional demo
 
-[Open Prior Auth Desk](https://kvmadden.com/pa/). Choose a **Referral packet** and **Health plan profile** using the selectors in the header. Follow the five chapters in order: Fax intake, Privacy screen, Chart quotes, Pharmacist sign-off and Payer delivery.
+[Open Prior Auth Desk](https://kvmadden.com/pa/) and choose **Review the hold** on Elena’s fictional referral. Check the chart finding, confirm the clinician review and preview the plan response. Undo the review to see why the request goes back on hold.
+
+Switching the referral or plan clears both sign-offs. A simulated privacy failure also clears them and stops the desk before it creates a claim or a payer response. The lab calculator and gateway error examples use separate inputs and leave the referral unchanged.
 
 Use the sample packets only. The payer response is simulated, no live payer submission takes place, and the identifier screen is not certified de-identification. Do not enter real patient information.
 

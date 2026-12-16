@@ -670,7 +670,17 @@ export function validateHandoffBundle(bundle, options = {}) {
   let oneNextMove = null;
   let taskStatus = 'accepted';
 
-  if (failingSchema.length > 0) {
+  if (options.evidenceMap?.blocked) {
+    overallStatus = 'blocked_by_redactor';
+    taskStatus = 'on-hold';
+    oneNextMove = {
+      code: 'RETRY_PRIVACY_SCREEN',
+      owner: 'Specialty intake coordinator',
+      headline: 'Run the privacy screen again',
+      whyItUnblocks: 'The screen stopped before it could check the fax. No chart quotes or claim were created.',
+      draftMessage: ''
+    };
+  } else if (failingSchema.length > 0) {
     overallStatus = 'hold_interface_error';
     taskStatus = 'on-hold';
     const first = failingSchema[0];
@@ -747,6 +757,16 @@ export function validateHandoffBundle(bundle, options = {}) {
       headline: `Route to human review: ${failingProvenance.length} provenance or steward definition gate${failingProvenance.length > 1 ? 's' : ''} blocked automation`,
       whyItUnblocks: failingProvenance[0].detail,
       draftMessage: `Human review required for ${patientName} (${protocol.medicationLabel}): automated PAS submission paused because ${failingProvenance.map((p) => p.label.toLowerCase()).join(', ')} failed provenance freshness, human confirmation, or canonical steward version checks. Attest verified source evidence before release.`
+    };
+  } else if (options.evidenceMap?.status === 'needs_review') {
+    overallStatus = 'hold_chart_evidence';
+    taskStatus = 'on-hold';
+    oneNextMove = {
+      code: 'REVIEW_CHART_EVIDENCE',
+      owner: 'Reviewing pharmacist',
+      headline: 'Check the flagged chart quotes before creating a claim',
+      whyItUnblocks: options.evidenceMap.criteria.find((item) => item.holdReason)?.holdReason || 'Chart evidence is incomplete.',
+      draftMessage: ''
     };
   } else if (confirmClinical.length > 0) {
     overallStatus = 'clinician_confirmation';

@@ -17,8 +17,8 @@ export const CASE_FAX_FIXTURES = Object.freeze({
       'Ordering Prescriber: Dr. Arjun Patel, MD · Suncoast Endocrinology Clinic',
       'Requested Order: Semaglutide 2.4 mg weekly subcutaneous pen (Wegovy 2.4 mg)',
       'Diagnosis: Obesity with weight-related hypertension and prediabetes, ICD-10-CM E66.01.',
-      'Prior Therapy: Completed 26-week Structured nutrition and activity program plus Metformin 1000mg BID for 140 days (2026-05-04 to 2026-11-02).',
-      'Labs: HbA1c 8.6% at baseline (now 5.9% on 2026-11-10), BMI 33.4 kg/m2, eGFR 54 mL/min, LDL-C 148 mg/dL.',
+      'Prior Therapy: Completed 26-week Structured nutrition and activity program (2026-05-04 to 2026-11-02).',
+      'Labs: HbA1c 5.9% on 2026-11-10, BMI 33.4 kg/m2 on 2026-11-28.',
       'Contraindication Screen: Negative personal or family history of medullary thyroid carcinoma, MEN2, or pancreatitis.'
     ].join('\n')
   }),
@@ -38,7 +38,7 @@ export const CASE_FAX_FIXTURES = Object.freeze({
       'Requested Order: Risankizumab 150 mg subcutaneous pen (Skyrizi 150 mg)',
       'Diagnosis: Moderate-to-severe plaque psoriasis involving palms and soles, ICD-10-CM L40.0.',
       'Prior Therapy: Methotrexate contraindicated due to active partner pregnancy planning documented 2026-12-01.',
-      'Labs & Severity: PASI 16.4 equivalent functional impairment, BSA 2.0% on hands and feet, eGFR 54 mL/min.',
+      'Labs & Severity: Psoriasis affects the hands and feet and covers 2% of the body.',
       'Contraindication Screen: TB IGRA Negative (2026-10-25) and HBsAg Non-reactive (2026-10-25).'
     ].join('\n')
   }),
@@ -58,7 +58,7 @@ export const CASE_FAX_FIXTURES = Object.freeze({
       'Requested Order: Risankizumab 150 mg subcutaneous pen (Skyrizi 150 mg)',
       'Diagnosis: Moderate-to-severe plaque psoriasis, ICD-10-CM L40.0.',
       'Prior Therapy: Completed 15-week Methotrexate 15mg weekly trial from 2026-06-01 to 2026-09-14.',
-      'Labs & Severity: BSA 14.0% and PASI 16.4 documented on page 1.',
+      'Labs & Severity: Psoriasis covers 14% of the body, documented on page 1.',
       'Contraindication Screen: TB IGRA Negative and HBsAg Non-reactive (page 3 attachment missing).'
     ].join('\n')
   }),
@@ -78,7 +78,7 @@ export const CASE_FAX_FIXTURES = Object.freeze({
       'Requested Order: Upadacitinib 15 mg tablet daily',
       'Diagnosis: Seropositive rheumatoid arthritis with active synovitis, ICD-10-CM M05.79.',
       'Prior Therapy: Completed 18-week Adalimumab 40mg biweekly trial from 2026-04-10 to 2026-08-20.',
-      'Labs & Severity: CRP 24.6 mg/L, HbA1c 8.6%, eGFR 54 mL/min.',
+      'Labs & Severity: CRP 24.6 mg/L.',
       'Contraindication Screen: TB IGRA Negative (2026-10-18), page 2 Hepatitis B scan blurry at 74% OCR.'
     ].join('\n')
   }),
@@ -98,8 +98,8 @@ export const CASE_FAX_FIXTURES = Object.freeze({
       'Requested Order: Ustekinumab 90 mg subcutaneous syringe',
       'Diagnosis: Ileal Crohn disease moderate-to-severe endoscopic activity, ICD-10-CM K50.90.',
       'Prior Therapy: Completed 18-week Adalimumab 40mg biweekly trial from 2026-05-01 to 2026-09-04.',
-      'Labs & Severity: eGFR 54 mL/min, LDL-C 148 mg/dL, endoscopic severity confirmed.',
-      'Contraindication Screen: HBsAg Non-reactive (2026-11-07), TB IGRA Negative collected 244 days ago (expired window).'
+      'Labs & Severity: Moderate to severe endoscopic disease.',
+      'Contraindication Screen: HBsAg Non-reactive (2026-11-07), TB IGRA Negative collected 244 days ago.'
     ].join('\n')
   }),
 
@@ -113,20 +113,19 @@ export const CASE_FAX_FIXTURES = Object.freeze({
       ]
     }),
     rawClinicFax: [
-      'FAX PRIOR AUTH COVER · Patient: Carmen Delgado · DOB: 05/19/1982 · MRN: MRN-30982',
+      'FAX PRIOR AUTH COVER · Patient: Carmen Delgado · DOB: exact date missing · MRN: MRN-30982',
       'Member ID: SUB-3320941 · Callback Phone: (813) 555-0155 · Address: 518 Bayview Ct, Oldsmar, FL 34677',
       'Ordering Prescriber: Dr. Priya Nair, MD · Suncoast Neurology Clinic',
       'Requested Order: Fremanezumab-vfrm 225 mg autoinjector monthly',
       'Diagnosis: Chronic migraine with 16 headache days per month, ICD-10-CM G43.709.',
       'Prior Therapy: Topiramate 100 mg daily for 16 weeks with undated calendar start and stop dates.',
-      'Labs & Severity: BSA 0% neurologic profile, eGFR 54 mL/min, 16 monthly migraine days.',
+      'Labs & Severity: 16 monthly migraine days.',
       'Contraindication Screen: No beta-blocker or CGRP hypersensitivity documented.'
     ].join('\n')
   }),
 
   'owen-lindqvist-interface-defect': Object.freeze({
     criteriaProfileId: 'biologic-immunology',
-    ocrConfidenceOverride: 74,
     peopleMap: Object.freeze({
       people: [
         { name: 'Owen Lindqvist', role: 'patient' },
@@ -135,13 +134,13 @@ export const CASE_FAX_FIXTURES = Object.freeze({
     }),
     rawClinicFax: [
       'FAX PRIOR AUTH COVER · Patient: Owen Lindqvist · DOB: 02/14/1971 · MRN: MRN-11904',
-      'Member ID: SUB-6182044 · Callback Phone: (727) 555-0149 · Address: 602 Harbor Dr, Dunedin, FL 34698',
+      'Member ID: missing · Callback Phone: (727) 555-0149 · Address: 602 Harbor Dr, Dunedin, FL 34698',
       'Ordering Prescriber: Dr. Grant Miller, MD · Coastal Dermatology Clinic',
       'Requested Order: Skyrizi 150 mg subcutaneous pen (free-text EHR order lacking RxNorm)',
       'Diagnosis: Moderate-to-severe plaque psoriasis, ICD-10-CM L40.0.',
       'Prior Therapy: Completed 17-week Methotrexate 15mg weekly trial from 2026-04-01 to 2026-08-01.',
-      'Labs & Severity: PASI 16.4, BSA 18.0%, LDL-C 148 mg/dL, eGFR 54 mL/min.',
-      'Contraindication Screen: TB IGRA Negative (2026-11-20), page 2 HBsAg fax scan blurry at 74% OCR.'
+      'Labs & Severity: Psoriasis covers 18% of the body.',
+      'Contraindication Screen: TB IGRA Negative (2026-11-20) and HBsAg Non-reactive (2026-11-20).'
     ].join('\n')
   }),
 
@@ -154,13 +153,13 @@ export const CASE_FAX_FIXTURES = Object.freeze({
       ]
     }),
     rawClinicFax: [
-      'FAX PRIOR AUTH COVER · Patient: Simone Alvarez · DOB: 07/19/1985 · MRN: MRN-94510',
+      'FAX PRIOR AUTH COVER · Patient: Simone Beaulieu · DOB: 07/19/1985 · MRN: MRN-94510',
       'Member ID: SUB-4491027 · Callback Phone: (941) 555-0184 · Address: 814 Harbor Point Rd, Sarasota, FL 34236',
-      'Ordering Prescriber: Dr. Claire Moreau, MD · Sarasota Immunology Clinic',
-      'Requested Order: Dupixent 300 mg biweekly pen and concurrent Semaglutide cardiometabolic consult',
-      'Diagnosis: Severe atopic dermatitis with concurrent type 2 diabetes, ICD-10-CM L20.89.',
-      'Prior Therapy: Completed 8-week Tacrolimus 0.1% trial plus Metformin 1000mg BID for 120 days (2026-06-10 to 2026-10-08).',
-      'Labs & Severity: EASI 22.4, PASI 16.4, HbA1c 8.6%, eGFR 54 mL/min, LDL-C 148 mg/dL.',
+      'Ordering Prescriber: Dr. Claire Moreau, MD · Sarasota Digestive Clinic',
+      'Requested Order: Ustekinumab 90 mg/mL subcutaneous syringe',
+      'Diagnosis: Moderate to severe ileal Crohn disease, ICD-10-CM K50.00.',
+      'Prior Therapy: Completed 19-week Adalimumab 40 mg biweekly trial from 2026-05-10 to 2026-09-20.',
+      'Labs & Severity: Moderate to severe ileal disease.',
       'Contraindication Screen: TB IGRA Negative (2026-11-18) and HBsAg Non-reactive (2026-11-18) with clear safety screen.'
     ].join('\n')
   })

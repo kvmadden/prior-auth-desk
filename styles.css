@@ -181,11 +181,23 @@ body {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  min-width: 0;
+}
+
+.control-inline {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  font-size: 0.79rem;
+  color: var(--quiet);
 }
 
 .control-inline select,
 .field-control select,
 .field-control input {
+  appearance: none;
+  min-width: 0;
+  height: 44px;
   min-height: 44px;
   padding: 0 12px;
   font-family: var(--sans);
@@ -195,9 +207,16 @@ body {
   border: 1px solid var(--line-strong);
   border-radius: 6px;
 }
+.control-inline select, .field-control select {
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%232859BD' fill='none' stroke-linecap='round' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-position: right 10px center;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
 
 .control-inline select {
-  max-width: 240px;
+  width: 238px;
 }
 
 .header-back-link {
@@ -282,6 +301,7 @@ body {
 
 .chapter-panel {
   max-width: 880px;
+  overflow-wrap: anywhere;
 }
 
 .eyebrow {
@@ -348,6 +368,7 @@ body {
   border: 1px solid var(--line);
   background: var(--subtle);
   color: var(--ink);
+  justify-self: start;
 }
 .status-badge.tone-ok {
   background: var(--ok-bg);
@@ -485,6 +506,10 @@ body {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  min-width: 0;
+}
+.field-control select, .field-control input {
+  width: 100%;
 }
 .field-control label {
   font-size: 0.8rem;
@@ -551,6 +576,46 @@ body {
   border-color: var(--accent);
   color: var(--accent);
 }
+.btn-primary, .btn-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+.btn-primary:hover {
+  text-decoration: underline;
+}
+.intake-results {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+}
+.intake-results button {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  text-align: left;
+  padding: 16px 20px;
+  font: 0.9rem var(--sans);
+  cursor: pointer;
+}
+.intake-results button:hover {
+  border-color: var(--accent);
+}
+.intake-results strong {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 4px;
+  font-size: 1rem;
+}
+.redaction-table + .specimen-title {
+  margin-top: 20px;
+}
+.review-words {
+  font-size: 0.91rem;
+  padding-left: 20px;
+  margin-bottom: 0;
+}
 
 .quiet-note {
   margin: 14px 0 0;
@@ -573,6 +638,7 @@ body {
   cursor: pointer;
   display: flex;
   align-items: center;
+  gap: 10px;
   justify-content: space-between;
   list-style: none;
 }
@@ -580,14 +646,14 @@ body {
   display: none;
 }
 .deep-disclosure summary::after {
-  content: "Show detail";
+  content: "+";
   font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: 1.15rem;
   font-weight: 500;
   color: var(--accent);
 }
 .deep-disclosure[open] summary::after {
-  content: "Hide detail";
+  content: "−";
 }
 .disclosure-body {
   padding: 0 18px 18px;
@@ -666,6 +732,40 @@ body {
   }
   .control-inline select {
     max-width: 100%;
+    width: 100%;
+    font-size: 1rem;
+  }
+  .desk-header-inner {
+    gap: 4px;
+  }
+  .header-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    padding-bottom: 6px;
+  }
+  .header-controls .header-back-link {
+    display: none;
+  }
+  .desk-main {
+    padding-top: 20px;
+  }
+  .packet-banner, .specimen-box {
+    padding: 16px;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .chapter-lede {
+    margin-bottom: 16px;
+  }
+  .btn-secondary {
+    padding: 8px 12px;
+  }
+  .action-toggle-row .btn-secondary {
+    width: 100%;
+  }
+  .field-control select, .field-control input {
+    font-size: 1rem;
   }
   .ledger-row {
     grid-template-columns: 1fr;
@@ -690,5 +790,15 @@ body {
   .redaction-table td {
     border: 0;
     padding: 3px 0;
+  }
+  .redaction-table td::before {
+    display: block;
+    font: 600 0.85rem var(--sans);
+    content: 'Original fax';
+    color: var(--quiet);
+  }
+  .redaction-table td + td::before {
+    content: 'Screened copy';
+    color: var(--accent);
   }
 }
