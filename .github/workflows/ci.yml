@@ -14,11 +14,15 @@ jobs:
         node-version: [20, 22]
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
       - name: Check vendored engines against their pinned owner commits
         run: npm run vendor:check
+      - name: Check /pa boundary parity with the 2d2ca73 engine copies
+        run: npm run parity -- --check
       - name: Run deterministic FHIR R4, HL7 v2, Da Vinci PAS, and guard tests
         run: npm test
       - name: Run CLI smoke check across all synthetic cases

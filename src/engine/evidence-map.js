@@ -179,9 +179,19 @@ export const EVIDENCE_CRITERIA_PROFILES = Object.freeze({
  * Verifies that a proposed quote reproduces exactly at [startOffset, endOffset) in the screened text,
  * using Prior Auth Evidence Review's verifier with whitespace normalization off. Adds the SHA-256
  * digest the desk's FHIR Provenance records carry.
+ * The desk's offsets are JavaScript string (UTF-16) indexes, and the owner verifier counts code
+ * points, so offsets are converted first. Without this, any emoji or other astral character ahead
+ * of a quote sent every criterion to review.
  */
+function toCodePointOffset(text, offset) {
+  if (typeof text !== 'string' || !Number.isInteger(offset) || offset < 0 || offset > text.length) return offset;
+  return Array.from(text.slice(0, offset)).length;
+}
+
 export function verifyVerbatimSpan(scrubbedText, quote, startOffset, endOffset) {
-  const check = ownerVerifyVerbatimSpan(scrubbedText, quote, startOffset, endOffset, {
+  const start = toCodePointOffset(scrubbedText, startOffset);
+  const end = toCodePointOffset(scrubbedText, endOffset);
+  const check = ownerVerifyVerbatimSpan(scrubbedText, quote, start, end, {
     allowWhitespaceNormalization: false
   });
   if (!check.valid || !check.exactMatch) return { valid: false, reason: check.reason || 'span_mismatch' };

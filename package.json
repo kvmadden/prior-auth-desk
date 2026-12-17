@@ -14,7 +14,8 @@
     "gate:sarif": "node ./bin/fhir-pa-gate.mjs",
     "serve": "npx --yes serve -l 4173 .",
     "vendor:sync": "node scripts/sync-vendor.mjs",
-    "vendor:check": "node scripts/sync-vendor.mjs --check"
+    "vendor:check": "node scripts/sync-vendor.mjs --check",
+    "parity": "node scripts/pa-engine-parity.mjs"
   },
   "engines": {
     "node": ">=20.0.0"
