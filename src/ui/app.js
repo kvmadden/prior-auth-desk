@@ -1,3 +1,4 @@
+import { mountAboutDrawer } from './about-drawer.js';
 import {
   SYNTHETIC_CASES,
   listPlanProfiles,
@@ -803,6 +804,7 @@ function init() {
     }
   });
 
+  mountAboutDrawer();
   render();
 }
 
