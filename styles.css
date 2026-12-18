@@ -802,3 +802,204 @@ body {
     color: var(--accent);
   }
 }
+
+/* Tier 1 "What is Prior Auth Desk?" pill + slide-over card. */
+.about-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 13px 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.about-pill-btn:hover,
+.about-pill-btn.is-open {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.about-pill-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.about-pill-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.about-drawer-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+}
+
+.about-drawer-layer[hidden] {
+  display: none;
+}
+
+.about-drawer-scrim {
+  position: fixed;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: rgba(24, 38, 59, 0.36);
+  cursor: default;
+}
+
+.about-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: min(420px, calc(100vw - 24px));
+  max-width: 100vw;
+  background: var(--paper);
+  color: var(--ink);
+  border-left: 1px solid var(--line-strong);
+  box-shadow: -16px 0 40px rgba(24, 38, 59, 0.16);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.about-drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 16px 16px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.about-drawer-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.about-drawer-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.about-drawer-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.about-drawer-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -6px -4px 0 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--quiet);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.about-drawer-close:hover {
+  color: var(--ink);
+  background: var(--subtle);
+}
+
+.about-drawer-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.about-drawer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px 24px 28px;
+}
+
+.about-drawer-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.about-drawer-block:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.about-drawer-kicker {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.about-drawer-copy {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.about-drawer-block.is-muted .about-drawer-copy {
+  color: var(--body);
+  font-size: 0.9rem;
+}
+
+.about-drawer-block.is-try {
+  padding: 14px 16px;
+  border: 1px solid rgba(40, 89, 189, 0.28);
+  border-top: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent-soft);
+}
+
+.about-drawer-block.is-try .about-drawer-kicker {
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .about-drawer {
+    width: 100vw;
+    border-left: 0;
+  }
+}
