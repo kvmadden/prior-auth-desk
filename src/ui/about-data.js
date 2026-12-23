@@ -10,7 +10,7 @@ export const ABOUT_ENTRY = {
   "blocks": {
     "problem": {
       "heading": "What problem it solves",
-      "body": "Turns messy prior-authorization fax packets into a checked, pharmacist-signed payer submission without leaking patient identifiers to a model."
+      "body": "Turns messy prior-authorization fax packets into a checked, simulated payer submission, with identifiers screened first."
     },
     "dataBoundary": {
       "heading": "What is real vs synthetic",

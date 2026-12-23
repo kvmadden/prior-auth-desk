@@ -351,7 +351,7 @@ function renderChapter03(evalResult) {
             </li>
           `).join('')}
         </ul>
-        <p class="quiet-note">The separate routing test matched ${ROUTING_EVAL_120_BENCHMARK.autoAssembledCalls} of ${ROUTING_EVAL_120_BENCHMARK.totalCalls} reference decisions.</p>
+        <p class="quiet-note">A replay decided ${ROUTING_EVAL_120_BENCHMARK.autoAssembledCalls} of ${ROUTING_EVAL_120_BENCHMARK.totalCalls} calls and sent the rest to review.</p>
       </div>
 
       <details class="deep-disclosure" id="lab-example">
