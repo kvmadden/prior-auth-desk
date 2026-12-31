@@ -27,6 +27,18 @@ describe('Clinical, administrative, and interoperability rule engine', () => {
     assert.equal(res.validation.counts.clinicalMeets, 6);
   });
 
+  it('lets a clean packet through with no sign-off and holds flagged ones, as the page says', () => {
+    const run = (id) => evaluateCase(getCaseById(id), { planId: 'meridian-strict', clinicianConfirmed: false, provenanceConfirmed: false });
+    const clean = run('nadia-kowalski-ready');
+    assert.equal(clean.validation.overallStatus, 'ready_to_submit');
+    assert.ok(clean.roundTrip.payerResponse.authNumber, 'the fictional plan approves it with nobody signing');
+    for (const id of ['elena-rostova-confirm', 'tariq-almansoor-missing-page', 'devon-takahashi-low-ocr']) {
+      const flagged = run(id);
+      assert.notEqual(flagged.validation.overallStatus, 'ready_to_submit', id);
+      assert.equal(flagged.roundTrip.payerResponse.authNumber, null, id);
+    }
+  });
+
   it('accepts partner pregnancy planning as methotrexate contraindication and routes palmar-plantar <3% BSA to clinician confirm', () => {
     const res = evaluateCase(getCaseById('elena-rostova-confirm'), { planId: 'meridian-strict' });
     assert.equal(res.validation.overallStatus, 'clinician_confirmation');
